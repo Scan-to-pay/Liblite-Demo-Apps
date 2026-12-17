@@ -17,6 +17,7 @@
 		B9B91FC5C152EEC0DE8B4F05 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF9DDF041D4039A12ECBBD51 /* Foundation.framework */; };
 		DD2C7200D903EBC86A2C3156 /* DiagnosticLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64018F824062E4C4B07902D5 /* DiagnosticLogger.swift */; };
 		F2681ABE42CD12EE77EF6617 /* InputValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A893BDEFB896D11AD40F513 /* InputValidatorTests.swift */; };
+		870141E2F2C907FE901D502A /* SDKBundleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78CECBA120A626203115F30B /* SDKBundleTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +46,7 @@
 
 /* Begin PBXFileReference section */
 		4A893BDEFB896D11AD40F513 /* InputValidatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InputValidatorTests.swift; sourceTree = "<group>"; };
+		78CECBA120A626203115F30B /* SDKBundleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SDKBundleTests.swift; sourceTree = "<group>"; };
 		521F845C0889DF90330AC9A9 /* MasterPassKitDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MasterPassKitDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		54A692885B1E883AEA71230D /* InputValidator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InputValidator.swift; sourceTree = "<group>"; };
 		5DE376CBA6DAAE5CF717BDBF /* MasterPassKit.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.xcframework; path = MasterPassKit.xcframework; sourceTree = "<group>"; };
@@ -121,6 +123,7 @@
 			isa = PBXGroup;
 			children = (
 				4A893BDEFB896D11AD40F513 /* InputValidatorTests.swift */,
+				78CECBA120A626203115F30B /* SDKBundleTests.swift */,
 			);
 			path = AppTests;
 			sourceTree = "<group>";
@@ -231,6 +234,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F2681ABE42CD12EE77EF6617 /* InputValidatorTests.swift in Sources */,
+				870141E2F2C907FE901D502A /* SDKBundleTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,7 +269,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ukheshe.liblitedemo.tests;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -341,7 +345,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ukheshe.liblitedemo.tests;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -358,7 +362,6 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = V9566B3H9Q;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -366,7 +369,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -392,7 +395,6 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = V9566B3H9Q;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -400,7 +402,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

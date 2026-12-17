@@ -5,38 +5,38 @@ This is a small, standalone Swift/UIKit application for reproducing and diagnosi
 ## Requirements
 
 - Xcode 26.6 or a compatible recent Xcode release
-- iOS 13.4 or later
+- iOS 15.0 or later
 - A transaction code and Lib Lite token created for the same selected environment
 - An Apple Development team when running on a physical device
 
 ## Included SDK
 
-- Package: `MasterpassKit_1.44_build_131.zip`
+- Package: `MasterpassKit_1.44_build_149.zip`
 - Framework: `Frameworks/MasterPassKit.xcframework`
-- Public download: [MasterPassKit 1.44 build 131](https://s3.eu-central-1.amazonaws.com/com.oltio.software/liblite/MasterpassKit_1.44_build_131.zip)
-- ZIP SHA-256: `a076d0d5b9e0730995a2cc5c5870d6b1c9f15950714c4c8ddbe37298e1367967`
-- Embedded framework metadata: version `1.44`, build `124`
+- Public download: [MasterPassKit 1.44 build 149](https://s3.eu-central-1.amazonaws.com/com.oltio.software/liblite/MasterpassKit_1.44_build_149.zip)
+- ZIP SHA-256: `2d813306f97dc317af3020100225622df31d483cb37f47b7f2df3496110dc11c`
+- Embedded framework metadata: version `1.44`, build `125`
 - Demo checkout amount: `0.0`
 
 Passing `0.0` leaves the backend-generated transaction code in control of the payment amount.
 
-## Hotfix behavior
+## Check certificate pinning
 
-- `checkout()` establishes its network session off the main thread.
-- Network requests time out after 60 seconds.
-- Receipt polling stops after 60 seconds and enters the Retry/Cancel recovery flow.
-- SDK alerts use the host application's active window instead of replacing its key window.
-- A blocking progress overlay is removed before the connection alert is displayed.
-- The activation country-code and mobile-number fields have matching height and vertical alignment, with both input values rendered in white.
-- The activation screen's bottom gradient ribbon is constrained to the modal width without horizontal overflow.
+1. Run the demo from Xcode. Check that the diagnostic log identifies package **1.44 build 149**. Both framework slices in that ZIP report **1.44 (125)** internally.
+2. Look for `AmazonRootCA1`, `GoDaddyRootCAG2`, `GoDaddyR1` and `leaf_cert` under **Readable SDK certificates**. This checks that the resources can be parsed. The SDK evaluates the server connection separately.
+3. Select **Test**, use matching Test credentials and tap **Start checkout**. In the Xcode console, filter for `SSL Pinning`. The SDK prints the matched certificate and `SSL Pinning Successful.` on success. A payment can still fail after the connection succeeds.
+4. If the console reports `chainValid=1 pinned=0`, iOS trusted the chain but the SDK found no matching pin. Compare the demo and your app on the same device, environment and network. If permitted, repeat on mobile data without a debugging proxy or VPN to check for TLS inspection.
+5. If certificate files are missing or the apps behave differently, remove stale framework references, embed the complete downloaded XCFramework using **Embed & Sign**, clean the build folder and rebuild. Keep certificate validation and pinning enabled.
 
-These changes address the indefinite loading state, the checkout hang-risk warning, and the unresponsive screen seen after dismissing incorrect-OTP or connection-error alerts.
+The bundled `leaf_cert.cer` expired on 8 December 2026. Its expiry alone does not identify the certificate currently served or determine whether another pin matches. Keep the vendor package intact.
+
+If Xcode fails **before the app launches** with a signing or provisioning error, check your team's settings in **Signing & Capabilities**. Server pinning runs during the SDK connection.
 
 ## What the demo records
 
 - Selected environment (`TEST` or `LIVE`)
 - Transaction code
-- Only the final four characters of the Lib Lite token
+- At most the final four characters of the Lib Lite token
 - Device and iOS version
 - SDK package and embedded framework metadata
 - How long the synchronous `checkout()` invocation takes to return
@@ -62,8 +62,8 @@ The app asks for confirmation before submitting to the live environment.
 
 1. Keep the Xcode console open while reproducing the problem.
 2. After the flow returns, tap **Copy log** in the demo.
-3. Share the copied diagnostic log together with the Xcode console output and screen recording.
-4. Do not include the full Lib Lite token in tickets or screenshots.
+3. Include the selected environment, device and iOS version, network type, timestamp and relevant `Loaded pinned certificate` and `SSL Pinning` lines.
+4. Redact tokens, transaction codes, personal data and payment details from logs and screenshots before sharing.
 
 If the UI is stuck and the main thread is blocked, the on-screen log cannot refresh. The watchdog still prints its 5/15/30/60-second messages from a background queue to the Xcode console.
 
@@ -93,4 +93,4 @@ This package includes the proprietary MasterPassKit binary. Share it only with a
 
 ## Verification
 
-The packaged project and SDK were generated and compiled with Xcode 26.6 for both generic iOS device and iOS Simulator destinations. Alert Cancel/Retry recovery was exercised on an iOS 26.5 simulator. Input validation and token-masking smoke tests also passed. No live or test checkout is executed automatically; a valid environment-matched code and token must be entered by the tester.
+Run the **MasterPassKitDemoTests** scheme on an iPhone simulator to check input validation, token masking, framework metadata and certificate packaging. These tests run offline. Use the Test flow above to check network pinning separately.

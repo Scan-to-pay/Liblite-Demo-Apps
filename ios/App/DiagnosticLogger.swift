@@ -1,4 +1,21 @@
 import Foundation
+import MasterPassKit
+import Security
+
+enum SDKBundleDiagnostics {
+    static let package = "MasterPassKit 1.44 build 149"
+    static let framework = Bundle(for: MPMasterPass.self)
+    static let certificateNames = ["AmazonRootCA1", "GoDaddyRootCAG2", "GoDaddyR1", "leaf_cert"]
+
+    // Inspect packaging only. The SDK performs its own trust evaluation during checkout.
+    static func unreadableCertificates(in bundle: Bundle) -> [String] {
+        certificateNames.filter { name in
+            guard let url = bundle.url(forResource: name, withExtension: "cer"),
+                  let data = try? Data(contentsOf: url) else { return true }
+            return SecCertificateCreateWithData(nil, data as CFData) == nil
+        }
+    }
+}
 
 final class DiagnosticLogger {
     private let lock = NSLock()

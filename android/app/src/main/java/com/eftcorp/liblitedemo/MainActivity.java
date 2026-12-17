@@ -43,6 +43,7 @@ public final class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        binding.screenIntro.setText(getString(R.string.screen_intro, LibLiteActivity.getVersion()));
         configureLogging();
         configureActions();
         populateAppHash();
@@ -85,7 +86,7 @@ public final class MainActivity extends AppCompatActivity {
         ));
         logger.append(String.format(
                 Locale.ROOT,
-                "SDK package: liblite-masterpass-release-V1.4.72.aar; embedded version %s.",
+                "Embedded Lib Lite SDK: %s.",
                 LibLiteActivity.getVersion()
         ));
         String appHash = textOf(binding.smsHashEdit);
@@ -250,7 +251,7 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private boolean resetSdkRegistration() {
-        // V1.4.72 is distributed as a minified AAR. Try the documented API name first,
+        // V1.9.2 is distributed as a minified AAR. Try the documented API name first,
         // then its public minified equivalent in this exact published artifact.
         for (String methodName : new String[]{"deregisterUser", "b"}) {
             try {

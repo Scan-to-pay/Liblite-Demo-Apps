@@ -13,7 +13,7 @@ import com.oltio.liblite.activity.LibLiteActivity;
 import java.util.Iterator;
 
 /**
- * Host-app compatibility wrapper for Lib Lite V1.4.72 on Android 14 and later.
+ * Host-app compatibility wrapper for Lib Lite on Android 14 and later.
  *
  * <p>The published SDK registers its SMS Retriever receiver through the legacy two-argument
  * overload. Apps targeting API 34 must explicitly state whether a context-registered receiver

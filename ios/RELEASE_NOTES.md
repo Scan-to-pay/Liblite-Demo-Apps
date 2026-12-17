@@ -1,8 +1,17 @@
-# MasterPassKit 1.44 build 131
+# MasterPassKit iOS demo release notes
+
+## Demo 1.0 (2) — 17 December 2026
+
+- Bundles the public MasterPassKit 1.44 build 149 XCFramework. Both device and simulator builds require iOS 15.0 or later.
+- Shows the distribution number and the framework's internal build number (125) in the diagnostic log.
+- Reports missing or unreadable SDK certificate resources at startup. See the [pinning checks](README.md#check-certificate-pinning) for the separate connection test.
+- Leaves the Apple signing team unset so developers can choose their own team for device builds.
+
+## Previous release — MasterPassKit 1.44 build 131
 
 This public distribution packages the focused recovery hotfix based on `MasterpassKit_v1_44_build_123`.
 
-## Fixed
+### Fixed
 
 - Runs session establishment outside the application's main thread so `checkout()` returns promptly.
 - Applies a 60-second timeout to individual SDK network requests; the previous value was 3000 seconds.
@@ -14,14 +23,14 @@ This public distribution packages the focused recovery hotfix based on `Masterpa
 - Aligns the country-code and mobile-number fields to the same height and vertical centre, and renders both input values in white for consistent contrast.
 - Pins the activation screen's bottom gradient ribbon to the modal edges so it does not overflow.
 
-## Compatibility
+### Compatibility
 
 - No changes to the public checkout method or required `MPMasterPassDelegate` methods.
 - Minimum deployment target remains iOS 12.1.
 - Includes device `arm64` and simulator `arm64`/`x86_64` slices.
 - Public distribution package is build `131`; its embedded framework metadata is version `1.44`, build `124`.
 
-## Validation
+### Validation
 
 - Xcode 26.6 Debug simulator build passed.
 - Xcode 26.6 Release device and simulator archives passed.
@@ -31,6 +40,6 @@ This public distribution packages the focused recovery hotfix based on `Masterpa
 - The activation phone-number row was rendered with populated input and visually checked on an iPhone 17 Pro simulator.
 - `git diff --check` passed.
 
-## Known API limitation
+### Known API limitation
 
 The existing `masterpassPaymentFailedWithTransactionReference` callback still exposes only the transaction reference. The receipt response consumed by this SDK contains a final status but no structured issuer decline code, so exposing codes such as `04` or `51` requires a corresponding backend response/API change.

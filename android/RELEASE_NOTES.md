@@ -1,6 +1,12 @@
 # Lib Lite Android Demo Release Notes
 
-## Demo 1.0
+## Demo 1.0 (4) — 17 December 2026
+
+- Bundles the published Lib Lite V1.9.2 AAR and reads the version directly from the SDK for the form and diagnostic log.
+- Keeps the Android 14 receiver compatibility wrapper and registration reset.
+- Masks tokens of four characters or fewer in full.
+
+## Demo 1.0 (1)
 
 - Prevents the V1.4.72 SDK activity from crashing after mobile-number submission when the host app targets Android 14.
 - Adds a demo-only compatibility activity that supplies the required receiver export flag without modifying the SDK AAR.

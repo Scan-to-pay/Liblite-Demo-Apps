@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Lib Lite Android Demo</string>
     <string name="screen_title">SDK Diagnostic</string>
-    <string name="screen_intro">Run Lib Lite V1.4.72 directly and capture the Android result code, error location, transaction reference, and trace ID when supplied.</string>
+    <string name="screen_intro">Lib Lite %1$s. Enter a transaction code and token from the selected environment. Check the diagnostic log for the result and any trace ID.</string>
     <string name="environment_label">Environment</string>
     <string name="environment_test">Test</string>
     <string name="environment_live">Live</string>

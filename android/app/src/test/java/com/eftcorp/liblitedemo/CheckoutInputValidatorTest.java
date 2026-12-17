@@ -67,6 +67,7 @@ public class CheckoutInputValidatorTest {
 
     @Test
     public void masksEverythingExceptFinalFourTokenCharacters() {
+        assertEquals("••••", CheckoutInputValidator.maskedToken("1234"));
         assertEquals("••••1234", CheckoutInputValidator.maskedToken("ABCDEF1234"));
     }
 }

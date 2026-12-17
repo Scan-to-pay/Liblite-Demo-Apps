@@ -11,9 +11,9 @@ This is a small, standalone Android application for reproducing and diagnosing t
 
 ## Included SDK
 
-- AAR: `app/libs/liblite-masterpass-release-V1.4.72.aar`
-- Canonical release: `V1.4.72`, downloaded from the Scan to Pay SDK downloads page
-- SHA-256: `898f693c995bcb7060c47b2eddb3605e47a716841682c4b6b27f51f6af51d139`
+- AAR: `app/libs/liblite-masterpass-release-V1.9.2.aar`
+- Canonical release: [V1.9.2](https://s3.eu-central-1.amazonaws.com/com.oltio.software/liblite/liblite-masterpass-release-V1.9.2.aar)
+- SHA-256: `40a6e535528f79c2b676853498be1a076386ac6b8f5b7dbe970b480ee4382080`
 - Checkout amount: `0.0`
 
 Passing `0.0` leaves the backend-generated fixed-amount transaction code in control of the payment amount.
@@ -22,7 +22,7 @@ Passing `0.0` leaves the backend-generated fixed-amount transaction code in cont
 
 - Selected environment (`TEST` or `LIVE`)
 - Transaction code
-- Only the final four characters of the Lib Lite token
+- At most the final four characters of the Lib Lite token
 - Device model and Android version
 - Embedded Lib Lite version
 - SDK result code and flow duration
@@ -48,18 +48,18 @@ The app asks for confirmation before submitting to the live environment.
 
 1. Keep Logcat open with the tag `LibLiteDemo` while reproducing the problem.
 2. After the SDK returns, tap **Copy log**.
-3. Share the copied diagnostic log together with relevant Logcat output and a screen recording.
-4. Do not include the full Lib Lite token in tickets, logs, or screenshots.
+3. Check that the embedded SDK version reads `V1.9.2`. Include the selected environment and relevant Logcat lines.
+4. Redact tokens, transaction codes, personal data and payment details from logs and screenshots before sharing.
 
 Payment success from the SDK must always be verified by the integrating backend before fulfilment.
 
 ## First-time activation testing
 
-**Reset SDK registration** invokes the registration-reset operation exposed by the bundled V1.4.72 AAR and clears the SDK's local registration state. Use it only when intentionally testing the first-time activation path.
+**Reset SDK registration** invokes the registration-reset operation exposed by the bundled V1.9.2 AAR and clears the SDK's local registration state. Use it only when intentionally testing the first-time activation path.
 
 ## Android 14 compatibility
 
-The demo launches the unmodified V1.4.72 SDK through `LibLiteCompatActivity`. This host-app wrapper supplies the receiver export flag required when targeting Android 14, preventing the SDK activity from closing after mobile-number submission. The Google Play services SMS Retriever receiver is exported with its signature permission; unrelated runtime receivers remain private to the app.
+The demo launches the unmodified V1.9.2 SDK through `LibLiteCompatActivity`. This host-app wrapper supplies the receiver export flag required when targeting Android 14, preventing the SDK activity from closing after mobile-number submission. The Google Play services SMS Retriever receiver is exported with its signature permission; unrelated runtime receivers remain private to the app.
 
 ## Command-line verification
 
@@ -73,4 +73,4 @@ This package includes the proprietary Lib Lite AAR. Share it only with an approv
 
 ## Verification
 
-The packaged project was compiled, unit-tested, and linted with JDK 17 and Android SDK 34. The debug APK was installed and launched on a Pixel 3a API 34 emulator. Empty-input validation, responsive scrolling, Test/Live selection, and the live-checkout confirmation dialog were exercised. No checkout was submitted automatically; a valid environment-matched transaction code and token must be entered by the tester.
+Run the Gradle verification command above, then launch the app on an Android 14 emulator. Check the SDK version, empty-input validation, Test/Live selection and the live confirmation dialog. Cancel the dialog. Use matching Test credentials to exercise checkout separately.

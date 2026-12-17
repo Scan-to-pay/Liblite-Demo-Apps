@@ -92,7 +92,7 @@ final class DiagnosticViewController: UIViewController, MPMasterPassDelegate {
         contentStack.layoutMargins = UIEdgeInsets(top: 20, left: 20, bottom: 36, right: 20)
 
         let intro = makeMessageLabel(
-            "Tests the public MasterPassKit 1.44 build 131 distribution directly. This build includes alert recovery and 60-second timeout handling. The backend-generated code owns the amount, so checkout is called with amount 0.0."
+            "\(SDKBundleDiagnostics.package). Enter a transaction code and token from the selected environment. Check the Xcode console for SSL pinning results."
         )
 
         let inputStack = UIStackView(arrangedSubviews: [
@@ -157,11 +157,18 @@ final class DiagnosticViewController: UIViewController, MPMasterPassDelegate {
     }
 
     private func recordEnvironment() {
-        let sdkBundle = Bundle(for: MPMasterPass.self)
+        let sdkBundle = SDKBundleDiagnostics.framework
         let sdkVersion = sdkBundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
         let sdkBuild = sdkBundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown"
         logger.append("Demo launched on \(UIDevice.current.model), iOS \(UIDevice.current.systemVersion).")
-        logger.append("SDK package: MasterpassKit_1.44_build_131; embedded metadata version \(sdkVersion), build \(sdkBuild).")
+        logger.append("SDK package: \(SDKBundleDiagnostics.package). Framework metadata: \(sdkVersion) (\(sdkBuild)).")
+        let missing = SDKBundleDiagnostics.unreadableCertificates(in: sdkBundle)
+        if missing.isEmpty {
+            logger.append("Readable SDK certificates: \(SDKBundleDiagnostics.certificateNames.joined(separator: ", ")).")
+        } else {
+            logger.append("Missing or unreadable SDK certificates: \(missing.joined(separator: ", ")). Re-embed the complete XCFramework.")
+        }
+        logger.append("For SSL pinning results, run checkout and check the Xcode console.")
     }
 
     @objc private func tokenVisibilityChanged(_ sender: UISwitch) {

@@ -4,13 +4,25 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>AmazonRootCA1.cer</key>
+		<data>
+		jaf5Zexe/DeRDxxuWf3BzGpu3hY=
+		</data>
 		<key>Assets.car</key>
 		<data>
-		t1+lLAe+r8xaiqwdVOMKSS8pd9w=
+		M/5Uga1FIsnORmRmJIyoJjin/FA=
 		</data>
 		<key>CountryCellCodes.plist</key>
 		<data>
 		re6EjW94FhY2B4NwL7A4/ywHytw=
+		</data>
+		<key>GoDaddyR1.cer</key>
+		<data>
+		lwhULXY7Gq/BLNW2WzvJ4YL3H8Q=
+		</data>
+		<key>GoDaddyRootCAG2.cer</key>
+		<data>
+		R76rySLq6A54eDRip59FwlT95os=
 		</data>
 		<key>Headers/MPGlobals.h</key>
 		<data>
@@ -38,7 +50,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		UzJTmMGvqHXC9IiQsTMNdc8jg3Q=
+		BxDfwUpiGwlAdxUQzS94rKmnvH0=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -206,7 +218,7 @@
 		</data>
 		<key>Storyboard.storyboardc/nXd-YY-Mb1-view-Fqw-Bx-MRl.nib</key>
 		<data>
-		ipmRmb9Rx7h5HQNk7c2OetnK3ow=
+		OmUKtYPfPMZPAVU6bhGWwdNGuFg=
 		</data>
 		<key>Storyboard.storyboardc/vDb-98-gDZ-view-J1u-hU-Jah.nib</key>
 		<data>
@@ -232,6 +244,10 @@
 		<data>
 		kZ4VbpLhGOJiyzmgSP0XuOM1JNk=
 		</data>
+		<key>leaf_cert.cer</key>
+		<data>
+		A1R0sihD6LHuNgSSftqMmj0dl68=
+		</data>
 		<key>oltio.co.za_Wildcard_ExpSep2015.cer</key>
 		<data>
 		QEYEETORNS7d0PfIzbXX9S1oXA4=
@@ -239,11 +255,18 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>AmazonRootCA1.cer</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			js3miE89h7ESW6Maw/yxPXAW3n9XzJBP4cuXxq6YGW4=
+			</data>
+		</dict>
 		<key>Assets.car</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wJOO9cvwK72p1xTeEugpoK50S7/VjX/Hpkz6wA768qM=
+			GdI4pN+KILDT5c7hmtVoxAyIaVe17O0GmnrOn2e/FuI=
 			</data>
 		</dict>
 		<key>CountryCellCodes.plist</key>
@@ -251,6 +274,20 @@
 			<key>hash2</key>
 			<data>
 			ktbGKEbUygqEUqsxmfQXmUoETGTnlJjesthjCmtiCGs=
+			</data>
+		</dict>
+		<key>GoDaddyR1.cer</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			e8sPLy0QMaavjWG6qDXSg1o7i8wm2Uo7BIsWVfuBKYw=
+			</data>
+		</dict>
+		<key>GoDaddyRootCAG2.cer</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RRQLMkfrnMjFtPDXtTCR9zKSCJ5uWmPidJ3TrKkZjto=
 			</data>
 		</dict>
 		<key>Headers/MPGlobals.h</key>
@@ -586,7 +623,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			VWS7COH9QQU33hTL0/rCMfIgAxZrYQScwVsH96QrLCI=
+			tU1Bp7GDrAfLQwsuXerAeU4nVZ3zF9KhZngxaMP3n/k=
 			</data>
 		</dict>
 		<key>Storyboard.storyboardc/vDb-98-gDZ-view-J1u-hU-Jah.nib</key>
@@ -629,6 +666,13 @@
 			<key>hash2</key>
 			<data>
 			C0O+AD0UTDC+DLFm2TDTEMUQJKGNbQmkoDzgvZUmQmI=
+			</data>
+		</dict>
+		<key>leaf_cert.cer</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			f9m4HxAlEtpoMmKp3FyKXuTnSbanTcAK9yfCeTSCQyM=
 			</data>
 		</dict>
 		<key>oltio.co.za_Wildcard_ExpSep2015.cer</key>

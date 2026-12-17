@@ -78,7 +78,10 @@ final class CheckoutInputValidator {
         if (value.isEmpty()) {
             return "(empty)";
         }
-        String suffix = value.substring(Math.max(0, value.length() - 4));
+        if (value.length() <= 4) {
+            return "••••";
+        }
+        String suffix = value.substring(value.length() - 4);
         return String.format(Locale.ROOT, "••••%s", suffix);
     }
 
